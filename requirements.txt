@@ -1,0 +1,2 @@
+apify==3.2.0
+tiktoken==0.8.0

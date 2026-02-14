@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "rag-content-chunker",
+  "title": "RAG Content Chunker",
+  "description": "Splits text and Markdown into optimally-sized, overlap-aware chunks for RAG pipelines. Supports fixed-size, sentence-based, and Markdown-aware strategies. Outputs token-counted chunks with source metadata, ready for embedding and vector DB ingestion. Chains with Website Content Crawler and Pinecone/Qdrant integrations.",
+  "version": "0.1.0",
+  "dockerfile": "./Dockerfile",
+  "main": "src/agent/main.py",
+  "input": "./INPUT_SCHEMA.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Chunked content",
+    "properties": {
+      "results": {
+        "type": "string",
+        "title": "Default dataset results",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}

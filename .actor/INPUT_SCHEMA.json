@@ -1,0 +1,55 @@
+{
+    "title": "RAG Content Chunker",
+    "description": "Split text or Markdown into optimally-sized chunks for RAG pipelines, vector databases, and LLM context windows.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "text": {
+            "title": "Text to Chunk",
+            "type": "string",
+            "description": "Plain text or Markdown content to split into chunks. Maximum 500,000 characters. For bulk processing, use the dataset_id input instead.",
+            "editor": "textarea",
+            "prefill": "# Introduction\n\nThis is a sample document with multiple sections.\n\n## Section One\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\n## Section Two\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        "dataset_id": {
+            "title": "Apify Dataset ID (Optional)",
+            "type": "string",
+            "description": "ID of an existing Apify dataset (e.g., from Website Content Crawler). Each item's 'text' or 'markdown' field will be chunked. Takes priority over the text input.",
+            "editor": "textfield",
+            "nullable": true
+        },
+        "dataset_field": {
+            "title": "Dataset Text Field",
+            "type": "string",
+            "description": "Which field to read from each dataset item. Common values: 'text', 'markdown', 'content'.",
+            "editor": "textfield",
+            "default": "text"
+        },
+        "strategy": {
+            "title": "Chunking Strategy",
+            "type": "string",
+            "description": "How to split the content. 'recursive' splits on paragraphs, then sentences, then words. 'markdown' splits on Markdown headers while preserving structure. 'sentence' splits on sentence boundaries.",
+            "editor": "select",
+            "enum": ["recursive", "markdown", "sentence"],
+            "default": "recursive"
+        },
+        "chunk_size": {
+            "title": "Chunk Size (tokens)",
+            "type": "integer",
+            "description": "Target size for each chunk in tokens. Recommended: 256-1024 for most RAG use cases. Default 512.",
+            "default": 512,
+            "minimum": 64,
+            "maximum": 8192
+        },
+        "chunk_overlap": {
+            "title": "Chunk Overlap (tokens)",
+            "type": "integer",
+            "description": "Number of overlapping tokens between consecutive chunks. Helps preserve context across chunk boundaries. Default 64.",
+            "default": 64,
+            "minimum": 0,
+            "maximum": 2048
+        }
+    },
+    "required": [],
+    "additionalProperties": false
+}
