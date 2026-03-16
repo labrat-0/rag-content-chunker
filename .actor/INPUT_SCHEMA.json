@@ -18,6 +18,13 @@
             "editor": "textfield",
             "nullable": true
         },
+        "file_url": {
+            "title": "File URL (Bulk Upload)",
+            "type": "string",
+            "description": "HTTPS URL to a plain text or Markdown file in Apify Key-Value Store (or any public URL). Takes priority over the 'text' input. Upload your file to Apify Console → Storage → Key-Value Stores, then paste the API URL here.\n\nSupported formats: .txt, .md, .markdown, .html\n\nGet the URL from Apify Storage: api.apify.com/v2/key-value-stores/YOUR_STORE_ID/records/filename.txt",
+            "editor": "textfield",
+            "nullable": true
+        },
         "dataset_field": {
             "title": "Dataset Text Field",
             "type": "string",
