@@ -22,6 +22,8 @@ import re
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from .fetcher import validate_file_url
+
 # Hard limits
 MAX_TEXT_LENGTH = 500_000  # 500K chars (~125K tokens)
 MAX_CHUNK_SIZE = 8192     # tokens
@@ -48,6 +50,7 @@ class ValidatedInput:
 
     text: Optional[str]
     dataset_id: Optional[str]
+    file_url: Optional[str]
     dataset_field: str
     strategy: str
     chunk_size: int
@@ -81,10 +84,19 @@ def validate_input(actor_input: dict) -> Tuple[Optional[ValidatedInput], Optiona
     has_text = text is not None and isinstance(text, str) and text.strip()
     has_dataset = dataset_id is not None and isinstance(dataset_id, str) and dataset_id.strip()
 
-    if not has_text and not has_dataset:
+    raw_file_url = actor_input.get("file_url")
+    has_file_url = (
+        raw_file_url is not None
+        and isinstance(raw_file_url, str)
+        and raw_file_url.strip()
+    )
+
+    if not has_text and not has_dataset and not has_file_url:
         return None, (
-            "No input provided. Supply either 'text' (direct content) "
-            "or 'dataset_id' (Apify dataset from a crawler)."
+            "No input provided. Supply one of:\n"
+            "  • 'text' — direct text or Markdown content\n"
+            "  • 'file_url' — HTTPS URL to a .txt or .md file\n"
+            "  • 'dataset_id' — Apify dataset from a crawler"
         )
 
     # --- Validate and sanitize text ---
@@ -111,6 +123,14 @@ def validate_input(actor_input: dict) -> Tuple[Optional[ValidatedInput], Optiona
             )
     else:
         dataset_id = None
+
+    # --- Validate file_url ---
+    if has_file_url:
+        file_url, url_err = validate_file_url(raw_file_url.strip())
+        if url_err:
+            return None, url_err
+    else:
+        file_url = None
 
     # --- Validate dataset_field ---
     if not isinstance(dataset_field, str):
@@ -169,6 +189,7 @@ def validate_input(actor_input: dict) -> Tuple[Optional[ValidatedInput], Optiona
     return ValidatedInput(
         text=text,
         dataset_id=dataset_id,
+        file_url=file_url,
         dataset_field=dataset_field,
         strategy=strategy,
         chunk_size=chunk_size,
