@@ -343,61 +343,32 @@ def chunk_text(
     # Normalize whitespace within lines (preserve newlines for structure)
     text = _WHITESPACE_NORMALIZE.sub(" ", text)
 
-    chunks_out: List[Chunk] = []
-
+    # All splitters return List[Tuple[heading, text]].
+    # Non-markdown strategies use "" as heading.
     if strategy == "markdown":
-        sections = _split_text_markdown(text, chunk_size, chunk_overlap)
-        for i, (heading, chunk_text_str) in enumerate(sections):
-            if not chunk_text_str.strip():
-                continue
-            cid = _chunk_id(chunk_text_str, i, source_url)
-            token_count = _count_tokens(chunk_text_str)
-            chunks_out.append(
-                Chunk(
-                    chunk_id=cid,
-                    chunk_index=i,
-                    text=chunk_text_str,
-                    token_count=token_count,
-                    source_url=source_url,
-                    page_title=page_title,
-                    section_heading=heading,
-                )
-            )
+        sections: List[tuple[str, str]] = _split_text_markdown(text, chunk_size, chunk_overlap)
     elif strategy == "sentence":
-        raw_chunks = _split_text_sentence(text, chunk_size, chunk_overlap)
-        for i, chunk_text_str in enumerate(raw_chunks):
-            if not chunk_text_str.strip():
-                continue
-            cid = _chunk_id(chunk_text_str, i, source_url)
-            token_count = _count_tokens(chunk_text_str)
-            chunks_out.append(
-                Chunk(
-                    chunk_id=cid,
-                    chunk_index=i,
-                    text=chunk_text_str,
-                    token_count=token_count,
-                    source_url=source_url,
-                    page_title=page_title,
-                )
-            )
+        sections = [("", s) for s in _split_text_sentence(text, chunk_size, chunk_overlap)]
     else:
-        # Default: recursive
-        raw_chunks = _split_text_recursive(text, chunk_size, chunk_overlap)
-        for i, chunk_text_str in enumerate(raw_chunks):
-            if not chunk_text_str.strip():
-                continue
-            cid = _chunk_id(chunk_text_str, i, source_url)
-            token_count = _count_tokens(chunk_text_str)
-            chunks_out.append(
-                Chunk(
-                    chunk_id=cid,
-                    chunk_index=i,
-                    text=chunk_text_str,
-                    token_count=token_count,
-                    source_url=source_url,
-                    page_title=page_title,
-                )
+        # Default: recursive (also handles unknown strategy values gracefully)
+        sections = [("", s) for s in _split_text_recursive(text, chunk_size, chunk_overlap)]
+
+    chunks_out: List[Chunk] = []
+    for i, (heading, chunk_text_str) in enumerate(sections):
+        if not chunk_text_str.strip():
+            continue
+        cid = _chunk_id(chunk_text_str, i, source_url)
+        chunks_out.append(
+            Chunk(
+                chunk_id=cid,
+                chunk_index=i,
+                text=chunk_text_str,
+                token_count=_count_tokens(chunk_text_str),
+                source_url=source_url,
+                page_title=page_title,
+                section_heading=heading,
             )
+        )
 
     total_tokens = sum(c.token_count for c in chunks_out)
 
