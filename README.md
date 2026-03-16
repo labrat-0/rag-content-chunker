@@ -2,6 +2,48 @@
 
 Apify Actor that splits text and Markdown into optimally-sized, token-counted chunks for RAG pipelines. Supports recursive, Markdown-aware, and sentence-based chunking strategies. Outputs flat chunk objects with deterministic IDs, ready for embedding and vector DB ingestion. MCP-ready for AI agent integration.
 
+---
+
+## 🆕 New Feature: Bulk File Upload
+
+**Already have a document?** Upload it directly to Apify Storage and point the chunker at it — no crawling needed.
+
+### How to upload a file:
+
+1. Go to **Apify Console → Storage → Key-Value Stores**
+2. Click **+ Create new store** → give it a name
+3. Click **+ Add record** → upload your `.txt` or `.md` file
+4. Find your file → click the **🔗 icon** to copy the direct URL
+   > Make sure the URL starts with `api.apify.com` — **not** `console.apify.com`. The console URL is the web page, not the file.
+5. Paste the URL into the `file_url` field and run
+
+**Example input:**
+```json
+{
+    "file_url": "https://api.apify.com/v2/key-value-stores/YOUR_STORE_ID/records/document.txt",
+    "strategy": "markdown",
+    "chunk_size": 512,
+    "chunk_overlap": 64
+}
+```
+
+**Or skip storage entirely** — paste text or Markdown directly:
+```json
+{
+    "text": "# My Document\n\nThis is my content...",
+    "strategy": "markdown",
+    "chunk_size": 512
+}
+```
+
+**Supported file formats:** `.txt`, `.md`, `.markdown`, `.html`
+**Max file size:** 5MB
+**URL requirements:** Must be a public HTTPS URL. Apify Storage, S3, Dropbox (shared public link), or GitHub raw URLs all work.
+
+> PDF and Office documents (.docx, .xlsx) are not yet supported. Convert to Markdown for best chunking quality.
+
+---
+
 ## Features
 - Three chunking strategies: recursive (general), markdown (header-aware), sentence (boundary-preserving)
 - Token-aware splitting using tiktoken cl100k_base (compatible with OpenAI embeddings and GPT-4)
@@ -21,18 +63,60 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+## Input
+
+Choose one of three input modes. When multiple are provided, priority order is: `dataset_id` → `file_url` → `text`.
+
+### Mode 1: Direct Text or Markdown
+Paste content directly into the `text` field. Supports plain text, Markdown, and code. Best for quick tests or single documents.
+
+```json
+{
+    "text": "# My Document\n\nContent here...",
+    "strategy": "markdown",
+    "chunk_size": 512,
+    "chunk_overlap": 64
+}
+```
+
+### Mode 2: File URL (Bulk Upload)
+Provide an HTTPS URL to a `.txt`, `.md`, or `.html` file. Best for documents already in cloud storage or Apify Key-Value Store.
+
+```json
+{
+    "file_url": "https://api.apify.com/v2/key-value-stores/STORE_ID/records/document.md",
+    "strategy": "markdown",
+    "chunk_size": 512,
+    "chunk_overlap": 64
+}
+```
+
+### Mode 3: Dataset Chaining
+Provide an Apify dataset ID from a previous actor run (e.g., Website Content Crawler). Chunks every item in the dataset. Best for bulk web content.
+
+```json
+{
+    "dataset_id": "your-crawler-dataset-id",
+    "dataset_field": "markdown",
+    "strategy": "recursive",
+    "chunk_size": 512,
+    "chunk_overlap": 64
+}
+```
+
 ## Configuration
 
 ### Actor Inputs
 Defined in `.actor/INPUT_SCHEMA.json`:
 - `text` (string, optional) -- plain text or Markdown to chunk, max 500,000 characters
-- `dataset_id` (string, optional) -- Apify dataset ID from a previous actor run (e.g., Website Content Crawler). Takes priority over `text`
+- `file_url` (string, optional) -- public HTTPS URL to a `.txt`, `.md`, `.markdown`, or `.html` file, max 5MB. Takes priority over `text`
+- `dataset_id` (string, optional) -- Apify dataset ID from a previous actor run (e.g., Website Content Crawler). Takes priority over `file_url` and `text`
 - `dataset_field` (string, optional) -- field to read from each dataset item. Default: `"text"`. Supports dot notation
 - `strategy` (string, optional) -- `"recursive"` (default), `"markdown"`, or `"sentence"`
 - `chunk_size` (integer, optional) -- target chunk size in tokens, 64-8192. Default: 512
 - `chunk_overlap` (integer, optional) -- overlapping tokens between chunks, 0-2048. Default: 64
 
-At least one of `text` or `dataset_id` must be provided.
+At least one of `text`, `file_url`, or `dataset_id` must be provided.
 
 ## Usage
 
