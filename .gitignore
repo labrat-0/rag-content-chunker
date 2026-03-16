@@ -39,3 +39,4 @@ storage/
 
 # GSD planning artifacts
 .planning/
+.arc/
