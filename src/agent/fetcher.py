@@ -9,12 +9,13 @@ Supported content types:
 - text/html: tags stripped using stdlib html.parser
 - application/octet-stream: decoded as UTF-8 (latin-1 fallback)
 
-Not supported: application/pdf, application/vnd.openxmlformats-*, binary data.
+Not supported: application/vnd.openxmlformats-* (Office), binary data.
 """
 
 from __future__ import annotations
 
 import html
+import io
 import ipaddress
 import re
 from html.parser import HTMLParser
@@ -22,6 +23,7 @@ from typing import Optional, Tuple
 from urllib.parse import urlparse
 
 import httpx
+from pdfminer.high_level import extract_text as pdf_extract_text
 
 # --- Constants ---
 MAX_URL_LENGTH = 2048
@@ -146,9 +148,21 @@ def extract_text_from_response(
     """
     ct = content_type.lower().split(";")[0].strip()
 
+    # PDF — extract text with pdfminer
+    if ct == "application/pdf" or (ct == "" and content[:4] == b"%PDF"):
+        try:
+            text = pdf_extract_text(io.BytesIO(content))
+            if not text or not text.strip():
+                return None, (
+                    "PDF appears to be scanned or image-only — no text layer found. "
+                    "Convert to text or Markdown before uploading."
+                )
+            return text, None
+        except Exception as exc:
+            return None, f"Failed to extract text from PDF: {exc}"
+
     # Unsupported binary types
     unsupported = (
-        "application/pdf",
         "application/vnd.",
         "application/msword",
         "image/",
@@ -159,8 +173,7 @@ def extract_text_from_response(
         if ct.startswith(prefix):
             return None, (
                 f"File type '{ct}' is not supported. "
-                f"Upload plain text (.txt), Markdown (.md), or HTML files. "
-                f"PDF and Office documents are not yet supported."
+                f"Supported types: .txt, .md, .html, .pdf"
             )
 
     # HTML — strip tags

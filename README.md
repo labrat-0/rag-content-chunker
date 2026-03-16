@@ -36,11 +36,11 @@ Apify Actor that splits text and Markdown into optimally-sized, token-counted ch
 }
 ```
 
-**Supported file formats:** `.txt`, `.md`, `.markdown`, `.html`
+**Supported file formats:** `.txt`, `.md`, `.markdown`, `.html`, `.pdf`
 **Max file size:** 5MB
 **URL requirements:** Must be a public HTTPS URL. Apify Storage, S3, Dropbox (shared public link), or GitHub raw URLs all work.
 
-> PDF and Office documents (.docx, .xlsx) are not yet supported. Convert to Markdown for best chunking quality.
+> **PDF note:** Text-based PDFs are supported. Scanned/image-only PDFs have no text layer and will fail — convert them with OCR first. Office documents (.docx, .xlsx) are not yet supported.
 
 ---
 
