@@ -1,3 +1,5 @@
+<img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/wCP1WauwRX2Gr3Gir-actor-k2F5yuUwZr2nmpAEw-CzQOIRoYeV-rag-content-chunker.png" alt="Rag Content Chunker logo" width="120">
+
 # RAG Content Chunker
 
 Apify Actor that splits text and Markdown into optimally-sized, token-counted chunks for RAG pipelines. Supports recursive, Markdown-aware, and sentence-based chunking strategies. Outputs flat chunk objects with deterministic IDs, ready for embedding and vector DB ingestion. MCP-ready for AI agent integration.
