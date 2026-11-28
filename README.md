@@ -1,19 +1,19 @@
 <!-- ratlabs:retired 2026-10-11 -->
-> [!CAUTION]
-> ## 🧪 Experiment concluded: this actor is retired
->
-> | | |
-> |---|---|
-> | 🔬 **Status** | Deprecated. No longer maintained. |
-> | 📅 **Retired** | 2026-10-11 |
-> | 🧫 **Lab notes** | This experiment has run its course. The code stays here for reference only. It gets no fixes, updates, or support. |
-> | 🚫 **Apify Store** | No longer listed in the RatLabs Store. |
->
-> 🐀 Looking for a live tool? Browse the active [RatLabs actors on Apify](https://apify.com/labrat011).
+<div align="center">
 
----
+<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-banner.svg" alt="RatLabs · RAG Content Chunker" width="100%"></a>
 
-<img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/wCP1WauwRX2Gr3Gir-actor-k2F5yuUwZr2nmpAEw-CzQOIRoYeV-rag-content-chunker.png" alt="Rag Content Chunker logo" width="120">
+![python](https://img.shields.io/badge/python-tiktoken-39d353?style=for-the-badge&labelColor=000000&color=0b130c&logo=python&logoColor=39d353)
+![strategies](https://img.shields.io/badge/strategies-recursive_%C2%B7_markdown_%C2%B7_sentence-39d353?style=for-the-badge&labelColor=000000&color=0b130c)
+![license](https://img.shields.io/badge/license-MIT-39d353?style=for-the-badge&labelColor=000000&color=0b130c)
+[![ratlabs](https://img.shields.io/badge/ratlabs-lab-39d353?style=for-the-badge&labelColor=000000&color=0b130c)](https://ratlabs.tech)
+
+</div>
+
+> [!NOTE]
+> 🧪 **Lab archive.** This ran as a live Apify actor until 2026-10-11. It is no longer listed or maintained; the code stays here as a reference build. Live tools: [RatLabs on Apify](https://apify.com/labrat011).
+
+**RAG kit:** [Content Chunker](https://github.com/labrat-0/rag-content-chunker) → [Embedding Generator](https://github.com/labrat-0/rag-embedding-generator) → [Vector Store Writer](https://github.com/labrat-0/rag-vector-store-writer) · [Pipeline (runs all three)](https://github.com/labrat-0/rag-pipeline)
 
 # RAG Content Chunker
 
@@ -23,7 +23,7 @@ Apify Actor that splits text and Markdown into optimally-sized, token-counted ch
 
 ## 🆕 New Feature: Bulk File Upload
 
-**Already have a document?** Upload it directly to Apify Storage and point the chunker at it — no crawling needed.
+**Already have a document?** Upload it directly to Apify Storage and point the chunker at it, no crawling needed.
 
 ### How to upload a file:
 
@@ -31,7 +31,7 @@ Apify Actor that splits text and Markdown into optimally-sized, token-counted ch
 2. Click **+ Create new store** → give it a name
 3. Click **+ Add record** → upload your `.txt` or `.md` file
 4. Find your file → click the **🔗 icon** to copy the direct URL
-   > Make sure the URL starts with `api.apify.com` — **not** `console.apify.com`. The console URL is the web page, not the file.
+   > Make sure the URL starts with `api.apify.com`, **not** `console.apify.com`. The console URL is the web page, not the file.
 5. Paste the URL into the `file_url` field and run
 
 **Example input:**
@@ -44,7 +44,7 @@ Apify Actor that splits text and Markdown into optimally-sized, token-counted ch
 }
 ```
 
-**Or skip storage entirely** — paste text or Markdown directly:
+**Or skip storage entirely**, paste text or Markdown directly:
 ```json
 {
     "text": "# My Document\n\nThis is my content...",
@@ -57,7 +57,7 @@ Apify Actor that splits text and Markdown into optimally-sized, token-counted ch
 **Max file size:** 5MB
 **URL requirements:** Must be a public HTTPS URL. Apify Storage, S3, Dropbox (shared public link), or GitHub raw URLs all work.
 
-> **PDF note:** Text-based PDFs are supported. Scanned/image-only PDFs have no text layer and will fail — convert them with OCR first. Office documents (.docx, .xlsx) are not yet supported.
+> **PDF note:** Text-based PDFs are supported. Scanned/image-only PDFs have no text layer and will fail, convert them with OCR first. Office documents (.docx, .xlsx) are not yet supported.
 
 ---
 
@@ -284,3 +284,13 @@ This actor works as an MCP tool through Apify's hosted MCP server. No custom ser
 ```
 
 AI agents can use this actor to split text and documents into optimally-sized chunks for RAG pipelines, prepare content for embedding, and build retrieval-ready datasets -- all as a callable MCP tool.
+
+---
+
+<div align="center">
+
+<a href="https://github.com/labrat-0"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-footer.svg" alt="Of each particular thing ask: what is it in itself? Marcus Aurelius" width="100%"></a>
+
+<sub>Built by <a href="https://github.com/labrat-0">Mick Donahue</a> at <a href="https://ratlabs.tech">RatLabs</a> · <a href="https://mickdonahue.io">write-ups</a></sub>
+
+</div>
