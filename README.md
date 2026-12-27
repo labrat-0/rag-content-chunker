@@ -1,27 +1,39 @@
 <!-- ratlabs:retired 2026-10-11 -->
 <div align="center">
 
-<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-banner.svg?v=202611290858" alt="RatLabs · RAG Content Chunker" width="100%"></a>
+<a href="https://github.com/labrat-0/rag-content-chunker"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/hero.svg?v=202612271" alt="RAG Content Chunker: Split text where it makes sense." width="100%"></a>
 
-![python](https://img.shields.io/badge/python-tiktoken-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b&logo=python&logoColor=7aa2f7)
-![strategies](https://img.shields.io/badge/strategies-recursive_%C2%B7_markdown_%C2%B7_sentence-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-![license](https://img.shields.io/badge/license-MIT-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-[![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
+![python](https://img.shields.io/badge/python-tiktoken-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744&logo=python&logoColor=edf3fb)
+![strategies](https://img.shields.io/badge/strategies-recursive_%C2%B7_markdown_%C2%B7_sentence-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
+![license](https://img.shields.io/badge/license-MIT-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
+[![ratlabs](https://img.shields.io/badge/ratlabs-lab-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)](https://ratlabs.tech)
 
 </div>
+
+<h1 align="center">RAG Content Chunker</h1>
+
+<p align="center"><b>Token-counted chunks for RAG: recursive, markdown-aware or by sentence.</b></p>
+
+<p align="center">
+<a href="#features"><b>Features</b></a> ·
+<a href="#input"><b>Input</b></a> ·
+<a href="#usage"><b>Usage</b></a> ·
+<a href="#chunking-strategy-guide"><b>Strategy guide</b></a> ·
+<a href="#mcp-integration"><b>MCP</b></a>
+</p>
+
+---
 
 > [!NOTE]
 > 🧪 **Lab archive.** This ran as a live Apify actor until 2026-10-11. It is no longer listed or maintained; the code stays here as a reference build. Live tools: [RatLabs on Apify](https://apify.com/labrat011).
 
 **RAG kit:** [Content Chunker](https://github.com/labrat-0/rag-content-chunker) → [Embedding Generator](https://github.com/labrat-0/rag-embedding-generator) → [Vector Store Writer](https://github.com/labrat-0/rag-vector-store-writer) · [Pipeline (runs all three)](https://github.com/labrat-0/rag-pipeline)
 
-# RAG Content Chunker
-
 Apify Actor that splits text and Markdown into optimally-sized, token-counted chunks for RAG pipelines. Supports recursive, Markdown-aware, and sentence-based chunking strategies. Outputs flat chunk objects with deterministic IDs, ready for embedding and vector DB ingestion. MCP-ready for AI agent integration.
 
 ---
 
-## 🆕 New Feature: Bulk File Upload
+## Bulk file upload
 
 **Already have a document?** Upload it directly to Apify Storage and point the chunker at it, no crawling needed.
 
@@ -289,7 +301,7 @@ AI agents can use this actor to split text and documents into optimally-sized ch
 
 <div align="center">
 
-<a href="https://github.com/labrat-0"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-footer.svg?v=202611290858" alt="Of each particular thing ask: what is it in itself? Marcus Aurelius" width="100%"></a>
+<a href="https://github.com/labrat-0"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-footer.svg?v=202612271" alt="Of each particular thing ask: what is it in itself? Marcus Aurelius" width="100%"></a>
 
 <sub>Built by <a href="https://github.com/labrat-0">Mick Donahue</a> at <a href="https://ratlabs.tech">RatLabs</a> · <a href="https://mickdonahue.io">write-ups</a></sub>
 
