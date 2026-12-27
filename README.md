@@ -3,10 +3,7 @@
 
 <a href="https://github.com/labrat-0/rag-content-chunker"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/hero.svg?v=202612271" alt="RAG Content Chunker: Split text where it makes sense." width="100%"></a>
 
-![python](https://img.shields.io/badge/python-tiktoken-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744&logo=python&logoColor=edf3fb)
-![strategies](https://img.shields.io/badge/strategies-recursive_%C2%B7_markdown_%C2%B7_sentence-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
-![license](https://img.shields.io/badge/license-MIT-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
-[![ratlabs](https://img.shields.io/badge/ratlabs-lab-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)](https://ratlabs.tech)
+<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/badges.svg?v=1" alt="python: tiktoken, strategies: recursive · markdown · sentence, license: MIT, ratlabs: lab" width="838"></a>
 
 </div>
 
