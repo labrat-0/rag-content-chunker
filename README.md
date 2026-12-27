@@ -1,9 +1,9 @@
 <!-- ratlabs:retired 2026-10-11 -->
 <div align="center">
 
-<a href="https://github.com/labrat-0/rag-content-chunker"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/hero.svg?v=202612271" alt="RAG Content Chunker: Split text where it makes sense." width="100%"></a>
+<a href="https://github.com/labrat-0/rag-content-chunker"><img src="https://cdn.jsdelivr.net/gh/labrat-0/rag-content-chunker@1b562d1364ba740d29141ff73b40d531efe99695/.github/hero.svg" alt="RAG Content Chunker: Split text where it makes sense." width="100%"></a>
 
-<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/badges.svg?v=1" alt="python: tiktoken, strategies: recursive · markdown · sentence, license: MIT, ratlabs: lab" width="838"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/rag-content-chunker@1b562d1364ba740d29141ff73b40d531efe99695/.github/badges.svg" alt="python: tiktoken, strategies: recursive · markdown · sentence, license: MIT, ratlabs: lab" width="838"></a>
 
 </div>
 
@@ -298,7 +298,7 @@ AI agents can use this actor to split text and documents into optimally-sized ch
 
 <div align="center">
 
-<a href="https://github.com/labrat-0"><img src="https://raw.githubusercontent.com/labrat-0/rag-content-chunker/main/.github/ratlabs-footer.svg?v=202612271" alt="Of each particular thing ask: what is it in itself? Marcus Aurelius" width="100%"></a>
+<a href="https://github.com/labrat-0"><img src="https://cdn.jsdelivr.net/gh/labrat-0/rag-content-chunker@1b562d1364ba740d29141ff73b40d531efe99695/.github/ratlabs-footer.svg" alt="Of each particular thing ask: what is it in itself? Marcus Aurelius" width="100%"></a>
 
 <sub>Built by <a href="https://github.com/labrat-0">Mick Donahue</a> at <a href="https://ratlabs.tech">RatLabs</a> · <a href="https://mickdonahue.io">write-ups</a></sub>
 
